@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>醒着的城市 · 五页合辑目录</title>
+<meta name="description" content="五个网页的目录式合辑：醒着的城市系列与夜间互动叙事作品" />
+<style>
+  :root{
+    --bg:#070b14;
+    --bg2:#0c1322;
+    --panel:#111b2e;
+    --panel2:#16223a;
+    --line:rgba(150,180,230,.14);
+    --ink:#eaf1ff;
+    --sub:#9fb0cc;
+    --dim:#6d7f9e;
+    --amber:#ffb454;
+    --amber2:#ff8a3d;
+    --cyan:#5fd3e6;
+    --accent:#8ab4ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* ambient night glow */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(900px 500px at 82% -5%,rgba(255,150,70,.10),transparent 60%),
+      radial-gradient(700px 500px at 8% 15%,rgba(90,150,255,.10),transparent 60%),
+      radial-gradient(1000px 700px at 50% 100%,rgba(60,110,200,.08),transparent 60%),
+      linear-gradient(180deg,#070b14,#0a1120 60%,#070b14);
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ===== HERO ===== */
+  header.hero{
+    min-height:78vh;display:flex;flex-direction:column;justify-content:center;
+    padding:90px 0 60px;position:relative;
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.28em;color:var(--amber);
+    text-transform:uppercase;font-weight:600;margin-bottom:26px;
+  }
+  .kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+  h1{
+    font-size:clamp(44px,9vw,92px);line-height:1.05;font-weight:800;letter-spacing:-.02em;
+    background:linear-gradient(180deg,#ffffff 30%,#9fb6dc);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  h1 .amp{color:var(--amber);-webkit-text-fill-color:var(--amber)}
+  .hero .sub-en{
+    margin-top:14px;font-size:13px;letter-spacing:.42em;color:var(--dim);text-transform:uppercase;
+  }
+  .lead{
+    margin-top:34px;max-width:620px;font-size:clamp(15px,2.2vw,18px);color:var(--sub);
+  }
+  .lead b{color:var(--ink);font-weight:600}
+  .meta{
+    margin-top:40px;display:flex;flex-wrap:wrap;gap:12px 30px;color:var(--dim);font-size:13px;
+  }
+  .meta div{display:flex;align-items:center;gap:9px}
+  .meta .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+  .scroll-hint{
+    margin-top:64px;display:flex;align-items:center;gap:12px;color:var(--dim);font-size:12px;letter-spacing:.2em;
+  }
+  .scroll-hint .bar{width:1px;height:42px;background:linear-gradient(var(--amber),transparent);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+  /* ===== SECTION TITLE ===== */
+  .sec-head{
+    display:flex;align-items:baseline;gap:16px;margin:40px 0 28px;
+    padding-bottom:18px;border-bottom:1px solid var(--line);
+  }
+  .sec-head h2{font-size:26px;font-weight:700;letter-spacing:.02em}
+  .sec-head .en{font-size:12px;letter-spacing:.28em;color:var(--dim);text-transform:uppercase}
+  .sec-head .count{margin-left:auto;font-size:13px;color:var(--amber);font-variant-numeric:tabular-nums}
+
+  /* ===== TOC CARDS ===== */
+  .toc{display:flex;flex-direction:column;gap:16px;padding-bottom:40px}
+  .card{
+    position:relative;display:grid;grid-template-columns:78px 1fr auto;gap:22px;align-items:center;
+    background:linear-gradient(120deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);border-radius:16px;padding:24px 26px;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(var(--amber),var(--amber2));opacity:.65;transition:opacity .25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,180,84,.4);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .card:hover::after{opacity:1}
+  .num{
+    font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;
+    color:transparent;-webkit-text-stroke:1px rgba(255,180,84,.55);line-height:1;text-align:center;
+  }
+  .body h3{font-size:20px;font-weight:700;margin-bottom:3px}
+  .body .host{font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:9px}
+  .body p{font-size:14px;color:var(--sub);max-width:640px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .tag{
+    font-size:11px;color:var(--accent);border:1px solid rgba(138,180,255,.24);
+    background:rgba(138,180,255,.06);padding:3px 10px;border-radius:20px;
+  }
+  .tag.warm{color:var(--amber);border-color:rgba(255,180,84,.28);background:rgba(255,180,84,.06)}
+  .go{
+    flex-shrink:0;display:inline-flex;align-items:center;gap:9px;
+    color:var(--bg);background:linear-gradient(135deg,var(--amber),var(--amber2));
+    font-size:13px;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px;
+    transition:filter .2s,transform .2s;white-space:nowrap;
+  }
+  .go:hover{filter:brightness(1.1);transform:translateX(2px)}
+  .go svg{width:14px;height:14px}
+
+  /* ===== DETAIL / READ PANELS ===== */
+  .details{padding-bottom:60px}
+  details.panel{
+    border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-bottom:12px;overflow:hidden;
+  }
+  details.panel summary{
+    cursor:pointer;list-style:none;padding:18px 22px;display:flex;align-items:center;gap:14px;
+    font-size:15px;font-weight:600;user-select:none;
+  }
+  details.panel summary::-webkit-details-marker{display:none}
+  details.panel summary .sn{color:var(--amber);font-variant-numeric:tabular-nums;font-weight:800}
+  details.panel summary .chev{margin-left:auto;color:var(--dim);transition:transform .2s}
+  details.panel[open] summary .chev{transform:rotate(90deg)}
+  .panel-inner{padding:4px 24px 24px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
+  .panel-inner h4{color:var(--ink);font-size:14px;margin:18px 0 8px;letter-spacing:.04em}
+  .panel-inner p{margin:8px 0}
+  .panel-inner .stat-row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+  .stat{
+    flex:1 1 130px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  }
+  .stat b{display:block;font-size:22px;color:var(--amber);font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--dim)}
+  .panel-inner .open-link{
+    display:inline-block;margin-top:14px;color:var(--cyan);text-decoration:none;font-size:13px;border-bottom:1px dashed rgba(95,211,230,.5)
+  }
+
+  footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--dim);font-size:12.5px}
+  footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+  footer b{color:var(--sub)}
+
+  @media(max-width:680px){
+    .card{grid-template-columns:52px 1fr;gap:14px;padding:20px}
+    .num{font-size:26px}
+    .go{grid-column:1/-1;justify-self:start}
+    header.hero{min-height:70vh;padding-top:70px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker">Five Pages · One Directory</span>
+    <h1>醒着的城市<br/><span class="amp">五页合辑</span></h1>
+    <div class="sub-en">An Awake City — Compiled Directory</div>
+    <p class="lead">
+      五段关于<b>城市夜晚</b>的叙事，被整理进同一个目录。从深夜外卖的数据折叠，到夜里守街、扫地、等候归人的一线劳动者，
+      再到两支互动叙事短片——<b>点开目录即可逐页阅读</b>，每一条都能展开查看要点并直达原网页。
+    </p>
+    <div class="meta">
+      <div><span class="dot"></span> 共 5 个页面</div>
+      <div><span class="dot" style="background:var(--cyan);box-shadow:0 0 12px var(--cyan)"></span> 主题：夜间城市 · 数据纪实 · 互动叙事</div>
+      <div><span class="dot" style="background:var(--accent);box-shadow:0 0 12px var(--accent)"></span> 整理于 2026.12</div>
+    </div>
+    <div class="scroll-hint"><span class="bar"></span> 向下浏览目录</div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <h2>目录</h2><span class="en">Table of Contents</span><span class="count">01 — 05</span>
+    </div>
+
+    <div class="toc">
+
+      <article class="card">
+        <div class="num">01</div>
+        <div class="body">
+          <h3>醒着的城市 · 数据专刊</h3>
+          <div class="host">深夜外卖 · 城市时间折叠的见证</div>
+          <p>以全国与天津两级数据，拆解深夜外卖背后的夜间消费秩序：凌晨 0–4 点订单占比约 5%，夜间 18–23 点高达 38%，天津和平区夜间即时零售年营业额超 14 亿元。</p>
+          <div class="tags">
+            <span class="tag warm">数据专刊</span><span class="tag">全国 · 天津</span><span class="tag">深夜经济</span>
+          </div>
+        </div>
+        <a class="go" href="https://af322d2cda211ac39.app.workbuddy.host/?sharecode=6SJXT3C5GL" target="_blank" rel="noopener">
+          打开原页 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="num">02</div>
+        <div class="body">
+          <h3>互动场景 · 易企秀 H5</h3>
+          <div class="host">q.eqxiu.com · 互动叙事作品</div>
+          <p>发布于易企秀平台的互动 H5 场景作品，以移动竖屏承载图文与转场叙事。原场景未命名，作为合辑中的互动短片章节收录。</p>
+          <div class="tags">
+            <span class="tag">互动 H5</span><span class="tag">易企秀</span><span class="tag">竖屏叙事</span>
+          </div>
+        </div>
+        <a class="go" href="https://q.eqxiu.com/s/Rguwvl6f?eip=true" target="_blank" rel="noopener">
+          打开原页 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="num">03</div>
+        <div class="body">
+          <h3>互动叙事 · 木疙瘩 H5</h3>
+          <div class="host">Netlify · Mugeda 交互作品</div>
+          <p>由木疙瘩（Mugeda）制作并托管于 Netlify 的移动端交互作品，320×626 竖屏画布，发布于 2026 年 12 月。合辑中的第二支互动短片。</p>
+          <div class="tags">
+            <span class="tag">互动 H5</span><span class="tag">木疙瘩</span><span class="tag">Netlify</span>
+          </div>
+        </div>
+        <a class="go" href="https://hilarious-crumble-e26369.netlify.app/" target="_blank" rel="noopener">
+          打开原页 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="num">04</div>
+        <div class="body">
+          <h3>夜间的城市系统 · 第四章</h3>
+          <div class="host">治安线 · 交通线 · 环卫线</div>
+          <p>夜里谁还在岗？三条线并行展开：治安巡查点位与夏季行动战果、24 路夜班车的整点发车与跨年夜运力、以及清晨 4 点开始的巡回保洁。</p>
+          <div class="tags">
+            <span class="tag warm">第四章</span><span class="tag">城市系统</span><span class="tag">夜间劳动者</span>
+          </div>
+        </div>
+        <a class="go" href="https://a906c80d641546680.app.workbuddy.host/?sharecode=4FF3IDEYUJ" target="_blank" rel="noopener">
+          打开原页 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="num">05</div>
+        <div class="body">
+          <h3>醒着的城市 · 夜间劳动者纪实</h3>
+          <div class="host">四类在岗者 · 城市不会自己变干净</div>
+          <p>把夜里的守岗者收束成一篇纪实：开门的人、跑腿的人、守街的人、扫地的人——四层人一层撑着一层，你睡着的时候，他们刚好在岗。</p>
+          <div class="tags">
+            <span class="tag warm">纪实</span><span class="tag">夜间劳动者</span><span class="tag">城市值班</span>
+          </div>
+        </div>
+        <a class="go" href="https://awake-city-night.app.workbuddy.host/?sharecode=B3V22NEGAR" target="_blank" rel="noopener">
+          打开原页 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="details">
+    <div class="sec-head">
+      <h2>内容要点</h2><span class="en">At a Glance</span><span class="count">点击展开</span>
+    </div>
+
+    <details class="panel">
+      <summary><span class="sn">01</span> 醒着的城市 · 数据专刊 <span class="chev">›</span></summary>
+      <div class="panel-inner">
+        <p>深夜不是白天的余量，它自己在长大。数据专刊分两期：第 01 期看全国普遍行为，第 02 期聚焦天津的夜间配送网络。</p>
+        <div class="stat-row">
+          <div class="stat"><b>5%</b><span>凌晨 0–4 点订单占比</span></div>
+          <div class="stat"><b>38%</b><span>夜间 18–23 点订单占比</span></div>
+          <div class="stat"><b>+3pct</b><span>较 2024.10 夜间上升</span></div>
+          <div class="stat"><b>14亿+</b><span>天津和平区夜间营业额</span></div>
+        </div>
+        <p>口径来源：饿了么 × 尼尔森 IQ《2025 即时零售全时段消费洞察》；天津市和平区政府相关提案答复。</p>
+        <a class="open-link" href="https://af322d2cda211ac39.app.workbuddy.host/?sharecode=6SJXT3C5GL" target="_blank" rel="noopener">阅读原页 ↗</a>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary><span class="sn">02</span> 互动场景 · 易企秀 H5 <span class="chev">›</span></summary>
+      <div class="panel-inner">
+        <h4>作品形态</h4>
+        <p>易企秀（eqxiu）平台生成的移动端 H5 互动场景，采用竖屏翻页式叙事，融合图文、动效与转场。原作品标题为「未命名场景」。</p>
+        <a class="open-link" href="https://q.eqxiu.com/s/Rguwvl6f?eip=true" target="_blank" rel="noopener">阅读原页 ↗</a>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary><span class="sn">03</span> 互动叙事 · 木疙瘩 H5 <span class="chev">›</span></summary>
+      <div class="panel-inner">
+        <h4>作品形态</h4>
+        <p>基于木疙瘩（Mugeda）引擎制作的交互 H5，画布 320×626，托管于 Netlify；发布信息显示更新时间为 2026 年 12 月 11 日，原作品标题为「无标题」。</p>
+        <a class="open-link" href="https://hilarious-crumble-e26369.netlify.app/" target="_blank" rel="noopener">阅读原页 ↗</a>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary><span class="sn">04</span> 夜间的城市系统 · 第四章 <span class="chev">›</span></summary>
+      <div class="panel-inner">
+        <p>三条线索回答「店能一直开着，靠什么」：治安有人坚守、交通有人等候、环卫在你醒来之前完成清扫。</p>
+        <div class="stat-row">
+          <div class="stat"><b>1340+</b><span>夏季行动综合查缉卡点</span></div>
+          <div class="stat"><b>24路</b><span>夜班车整点发车</span></div>
+          <div class="stat"><b>04:00</b><span>环卫巡回清扫开始</span></div>
+          <div class="stat"><b>332万</b><span>跨年夜轨道客运量</span></div>
+        </div>
+        <a class="open-link" href="https://a906c80d641546680.app.workbuddy.host/?sharecode=4FF3IDEYUJ" target="_blank" rel="noopener">阅读原页 ↗</a>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary><span class="sn">05</span> 醒着的城市 · 夜间劳动者纪实 <span class="chev">›</span></summary>
+      <div class="panel-inner">
+        <h4>四类在岗者</h4>
+        <p>开门的人（金街国庆日均客流约 60 万，晚间占四成）、跑腿的人（10 余万骑手）、守街的人（1340+ 卡点）、扫地的人（350 余名保洁）。</p>
+        <p>核心一句：城市不是不会累，是有人在替它值班。</p>
+        <a class="open-link" href="https://awake-city-night.app.workbuddy.host/?sharecode=B3V22NEGAR" target="_blank" rel="noopener">阅读原页 ↗</a>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <div class="row">
+      <div><b>醒着的城市 · 五页合辑目录</b> — 目录式整合页，正文与数据归原作者所有。</div>
+      <div>本页仅作导航与要点索引 · 2026</div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
